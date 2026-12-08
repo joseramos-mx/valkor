@@ -1,4 +1,4 @@
-import { ArrowUpRight, Asterisk, GlobeHemisphereWest } from "@phosphor-icons/react/dist/ssr"
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr"
 import es, { CONTACT } from "@/content/es"
 import { FxAttribution } from "./fx-ticker"
 import { Monogram } from "./logo"
@@ -59,34 +59,21 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Marca: monograma original + ficha */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch md:col-span-2 lg:col-span-1">
-            <div className="relative flex min-h-[200px] items-center justify-center border border-line px-8 py-10 sm:w-[260px]">
-              <div className="absolute right-3 top-3 flex items-center gap-1.5 text-gold">
-                <Asterisk size={18} weight="bold" />
-                <GlobeHemisphereWest size={18} />
-              </div>
-              <Monogram className="w-full max-w-[200px]" />
-            </div>
-            <div className="flex flex-col border border-line font-mono text-[12px] uppercase tracking-wider sm:w-[280px]">
-              <p className="border-b border-line px-5 py-4 text-center text-white/85">{f.card.title}</p>
-              <p className="flex flex-1 items-center justify-center px-5 py-6 text-center leading-relaxed text-white/60">
-                {f.card.text}
-              </p>
-              <p className="bg-gold px-5 py-3 text-center text-black">{f.copyright}</p>
+          {/* Marca: monograma original y una línea, sin adornos */}
+          <div className="flex flex-col gap-6 md:col-span-2 lg:col-span-1 lg:items-end lg:text-right">
+            <Monogram className="w-24" />
+            <div className="space-y-2 font-mono text-[12px] uppercase tracking-wider">
+              <p className="text-white/85">{f.card.title}</p>
+              <p className="max-w-[260px] leading-relaxed text-white/45 lg:ml-auto">{f.card.text}</p>
             </div>
           </div>
         </div>
 
         <div className="flex flex-col gap-3 border-t border-line py-6 font-mono text-[12px] uppercase tracking-wider text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <span>{f.rights}</span>
-          <span className="flex items-center gap-4">
-            <FxAttribution className="normal-case tracking-normal" />
-            <span aria-hidden className="flex gap-1">
-              <span className="size-2.5 bg-gold" />
-              <span className="size-2.5 bg-white/70" />
-            </span>
+          <span>
+            {f.copyright} · {f.rights}
           </span>
+          <FxAttribution className="normal-case tracking-normal" />
         </div>
       </div>
     </footer>
